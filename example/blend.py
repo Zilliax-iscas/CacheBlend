@@ -3,10 +3,12 @@ import torch
 import json
 from transformers import AutoTokenizer
 
-llm = LLM(model="mistralai/Mistral-7B-Instruct-v0.2", gpu_memory_utilization=0.5,
+model_path = "/home/sco/models/mistralai/Mistral-7B-Instruct-v0.2"
+
+llm = LLM(model=model_path, tokenizer=model_path, tokenizer_mode="slow", gpu_memory_utilization=0.5,
           #tokenizer=tokenizer,
           )
-tokenizer = AutoTokenizer.from_pretrained("mistralai/Mistral-7B-Instruct-v0.2")
+tokenizer = AutoTokenizer.from_pretrained(model_path, use_fast=False)
 llm.set_tokenizer(tokenizer)
 
 #TODO (Jiayi): fix last len
